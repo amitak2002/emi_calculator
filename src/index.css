@@ -1,0 +1,67 @@
+:root {
+  --color-bg: #f5f7fb;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafc;
+  --color-text: #0f172a;
+  --color-muted: #64748b;
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+  --color-track: #e7eaf3;
+
+  --color-primary: #4f46e5;
+  --color-primary-soft: #eef2ff;
+  --color-primary-ring: rgb(79 70 229 / 0.18);
+
+  --color-danger: #dc2626;
+  --color-danger-soft: #fef2f2;
+  --color-danger-ring: rgb(220 38 38 / 0.15);
+
+  --radius-md: 12px;
+  --radius-lg: 24px;
+  --shadow-card:
+    0 1px 2px rgb(15 23 42 / 0.04), 0 12px 24px -8px rgb(15 23 42 / 0.08), 0 32px 64px -24px rgb(49 46 129 / 0.25);
+
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text);
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(60rem 30rem at 0% 0%, rgb(199 210 254 / 0.55), transparent 60%),
+    radial-gradient(50rem 30rem at 100% 100%, rgb(253 230 138 / 0.35), transparent 60%),
+    var(--color-bg);
+  background-attachment: fixed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

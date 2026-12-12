@@ -1,0 +1,203 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.field__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.field__label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* ---- Text box ---------------------------------------------------------- */
+
+.field__control {
+  display: flex;
+  align-items: center;
+  background: var(--color-surface-muted);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0 1rem;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.field__control:hover {
+  border-color: var(--color-border-strong);
+}
+
+.field__control:focus-within {
+  background: var(--color-surface);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px var(--color-primary-ring);
+}
+
+.field__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  padding: 0.8rem 0;
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 650;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.field__input::placeholder {
+  color: var(--color-muted);
+  opacity: 0.6;
+  font-weight: 500;
+}
+
+.field__affix {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  padding-right: 0.5rem;
+  user-select: none;
+}
+
+.field__affix--suffix {
+  padding: 0 0 0 0.5rem;
+}
+
+.field--invalid .field__control {
+  border-color: var(--color-danger);
+  background: var(--color-danger-soft);
+}
+
+.field--invalid .field__control:focus-within {
+  box-shadow: 0 0 0 4px var(--color-danger-ring);
+}
+
+/* ---- Slider ------------------------------------------------------------ */
+
+.field__slider {
+  --track: 6px;
+  --thumb: 20px;
+  appearance: none;
+  width: 100%;
+  height: var(--thumb);
+  margin: 0.15rem 0 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.field__slider:focus {
+  outline: none;
+}
+
+.field__slider::-webkit-slider-runnable-track {
+  height: var(--track);
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--color-primary) var(--fill),
+    var(--color-track) var(--fill)
+  );
+}
+
+.field__slider::-moz-range-track {
+  height: var(--track);
+  border-radius: 999px;
+  background: var(--color-track);
+}
+
+.field__slider::-moz-range-progress {
+  height: var(--track);
+  border-radius: 999px;
+  background: var(--color-primary);
+}
+
+.field__slider::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: calc((var(--track) - var(--thumb)) / 2);
+  border-radius: 50%;
+  background: var(--color-surface);
+  border: 3px solid var(--color-primary);
+  box-shadow: 0 2px 6px rgb(79 70 229 / 0.35);
+  transition: transform 0.15s ease;
+}
+
+.field__slider::-moz-range-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--color-surface);
+  border: 3px solid var(--color-primary);
+  box-shadow: 0 2px 6px rgb(79 70 229 / 0.35);
+}
+
+.field__slider:hover::-webkit-slider-thumb,
+.field__slider:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+.field__slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 5px var(--color-primary-ring);
+}
+
+.field__slider:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 5px var(--color-primary-ring);
+}
+
+.field--invalid .field__slider {
+  opacity: 0.55;
+}
+
+.field__range-labels {
+  position: relative;
+  height: 1.1rem;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  margin-top: -0.3rem;
+}
+
+.field__range-labels span {
+  position: absolute;
+  top: 0;
+  white-space: nowrap;
+}
+
+/* ---- Message line ------------------------------------------------------ */
+
+.field__message {
+  /* Reserve one line so the layout doesn't jump when an error appears. */
+  min-height: 1.25rem;
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.25rem;
+  color: var(--color-muted);
+}
+
+.field__message--error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+  color: var(--color-danger);
+  font-weight: 500;
+}
+
+.field__message--error svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.125rem;
+}
