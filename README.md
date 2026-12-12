@@ -16,7 +16,7 @@ npm run build
 ```
 src/
 ├── App.tsx                     renders <EmiCalculator />
-├── components/                 EmiCalculator, LoanInputField, TenureUnitToggle, ResultSummary, BreakdownChart
+├── components/                 EmiCalculator, LoanInputField, TenureUnitToggle, ResultSummary
 ├── hooks/useEmiCalculator.ts   form state, validation, result
 ├── utils/                      emi.ts (maths), validation.ts, format.ts, sliderScale.ts (log slider)
 └── constants/loanLimits.ts     all min/max limits

@@ -1,6 +1,5 @@
 import type { EmiResult } from '../../utils/emi'
 import { formatCurrency, formatTenure, getPercentSplit } from '../../utils/format'
-import { BreakdownChart } from '../BreakdownChart/BreakdownChart'
 import './ResultSummary.css'
 
 interface ResultSummaryProps {
@@ -42,42 +41,36 @@ function EmiDetails({ result, months }: { result: EmiResult; months: number }) {
         <p className="summary__period">per month for {formatTenure(months)}</p>
       </div>
 
-      <div className="summary__body">
-        <BreakdownChart principal={result.principal} interest={result.totalInterest} />
-
-        <dl className="summary__list">
-          <div className="summary__row">
-            <dt>
-              <span className="summary__dot summary__dot--principal" aria-hidden="true" />
-              <span className="summary__label">
-                Loan amount
-                <span className="summary__share" data-testid="principal-share">
-                  {percent.principal} of total
-                </span>
+      <dl className="summary__list">
+        <div className="summary__row">
+          <dt>
+            <span className="summary__label">
+              Loan amount
+              <span className="summary__share" data-testid="principal-share">
+                {percent.principal} of total
               </span>
-            </dt>
-            <dd>{formatCurrency(result.principal)}</dd>
-          </div>
+            </span>
+          </dt>
+          <dd>{formatCurrency(result.principal)}</dd>
+        </div>
 
-          <div className="summary__row">
-            <dt>
-              <span className="summary__dot summary__dot--interest" aria-hidden="true" />
-              <span className="summary__label">
-                Total interest
-                <span className="summary__share" data-testid="interest-share">
-                  {percent.interest} of total
-                </span>
+        <div className="summary__row">
+          <dt>
+            <span className="summary__label">
+              Total interest
+              <span className="summary__share" data-testid="interest-share">
+                {percent.interest} of total
               </span>
-            </dt>
-            <dd data-testid="total-interest">{formatCurrency(result.totalInterest)}</dd>
-          </div>
+            </span>
+          </dt>
+          <dd data-testid="total-interest">{formatCurrency(result.totalInterest)}</dd>
+        </div>
 
-          <div className="summary__row summary__row--total">
-            <dt>Total amount payable</dt>
-            <dd data-testid="total-payment">{formatCurrency(result.totalPayment)}</dd>
-          </div>
-        </dl>
-      </div>
+        <div className="summary__row summary__row--total">
+          <dt>Total amount payable</dt>
+          <dd data-testid="total-payment">{formatCurrency(result.totalPayment)}</dd>
+        </div>
+      </dl>
     </>
   )
 }

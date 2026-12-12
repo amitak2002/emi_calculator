@@ -9,18 +9,6 @@ export function formatCurrency(amount: number) {
   return rupees.format(amount)
 }
 
-// 630056 -> ₹6.3L, 10000000 -> ₹1Cr
-export function formatCompactCurrency(amount: number) {
-  if (amount >= 1_00_00_000) return `₹${twoDecimals(amount / 1_00_00_000)}Cr`
-  if (amount >= 1_00_000) return `₹${twoDecimals(amount / 1_00_000)}L`
-  if (amount >= 1000) return `₹${twoDecimals(amount / 1000)}K`
-  return `₹${Math.round(amount)}`
-}
-
-function twoDecimals(n: number) {
-  return Number(n.toFixed(2))
-}
-
 // 30 -> "2 years 6 months"
 export function formatTenure(totalMonths: number) {
   const years = Math.floor(totalMonths / 12)

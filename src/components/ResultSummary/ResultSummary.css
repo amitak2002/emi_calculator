@@ -55,13 +55,6 @@
   color: rgb(224 231 255 / 0.8);
 }
 
-.summary__body {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.75rem;
-}
-
 .summary__list {
   width: 100%;
   margin: 0;
@@ -123,21 +116,6 @@
   color: rgb(224 231 255 / 0.65);
 }
 
-.summary__dot {
-  width: 0.7rem;
-  height: 0.7rem;
-  border-radius: 50%;
-  flex: none;
-}
-
-.summary__dot--principal {
-  background: var(--color-principal);
-}
-
-.summary__dot--interest {
-  background: var(--color-interest);
-}
-
 /* ---- Empty / invalid state -------------------------------------------- */
 
 .summary__empty {
@@ -174,12 +152,4 @@
   max-width: 26ch;
   font-size: 0.92rem;
   color: rgb(224 231 255 / 0.8);
-}
-
-/* Side-by-side donut and figures when the panel has room. */
-@media (min-width: 560px) and (max-width: 859px) {
-  .summary__body {
-    flex-direction: row;
-    align-items: center;
-  }
 }

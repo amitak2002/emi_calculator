@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatCompactCurrency, formatTenure, getPercentSplit } from './format'
+import { formatTenure, getPercentSplit } from './format'
 
 describe('getPercentSplit', () => {
   it('gives whole percentages that add up to 100', () => {
@@ -15,18 +15,6 @@ describe('getPercentSplit', () => {
   it('handles zero', () => {
     expect(getPercentSplit(1000, 0)).toEqual({ principal: '100%', interest: '0%' })
     expect(getPercentSplit(0, 0)).toEqual({ principal: '0%', interest: '0%' })
-  })
-})
-
-describe('formatCompactCurrency', () => {
-  it.each([
-    [1000, '₹1K'],
-    [6_30_056, '₹6.3L'],
-    [30_95_585, '₹30.96L'],
-    [1_00_00_000, '₹1Cr'],
-    [999, '₹999'],
-  ])('%d -> %s', (amount, expected) => {
-    expect(formatCompactCurrency(amount)).toBe(expected)
   })
 })
 
